@@ -79,6 +79,7 @@
         "a": { "$sid": { ".validate": "$sid.matches(/^[a-z0-9]{2,8}$/) && newData.isNumber() && newData.val() >= 0 && newData.val() < 6000" } },
         "n": { ".validate": true }, "y": { ".validate": true }, "t": { ".validate": true },
         "p": { "d": { ".validate": "newData.isString() && newData.val().length <= 10" }, "w": { ".validate": "newData.isString() && newData.val().length <= 10" }, "m": { ".validate": "newData.isString() && newData.val().length <= 10" }, "y": { ".validate": "newData.isString() && newData.val().length <= 10" }, "$b": { ".validate": "$b === 'sd' || $b === 'sw' || $b === 'sm' || $b === 'sy' || $b === 'ad' || $b === 'aw' || $b === 'am' || $b === 'ay'", "$sid": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 6000 && $sid.matches(/^[a-z0-9]{2,8}$/)" } } },
+        "x": { "d": { ".validate": "newData.isString() && newData.val().length <= 10" }, "w": { ".validate": "newData.isString() && newData.val().length <= 10" }, "m": { ".validate": "newData.isString() && newData.val().length <= 10" }, "y": { ".validate": "newData.isString() && newData.val().length <= 10" }, "$b": { ".validate": "$b === 'sd' || $b === 'sw' || $b === 'sm' || $b === 'sy' || $b === 'ad' || $b === 'aw' || $b === 'am' || $b === 'ay'", "$sid": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 6000 && $sid.matches(/^[a-z0-9]{2,8}$/)" } } },
         "$other": { ".validate": false }
       }
     },
