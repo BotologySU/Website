@@ -24,6 +24,16 @@
         ".write": "!data.exists() && newData.exists()"
       }
     },
+    "qp": {
+      ".read": true,
+      "$sid": {
+        "$q": {
+          "$c": {
+            ".write": "$sid.matches(/^[0-9A-Za-z_-]{1,40}$/) && $q.matches(/^q[0-9]{1,5}$/) && $c.matches(/^c[0-4]$/) && newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+          }
+        }
+      }
+    },
     "tri": {
       ".read": true,
       "$sid": {
