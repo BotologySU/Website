@@ -4,7 +4,7 @@
      فمفيش بيانات حساب أو رصيد أو توكن بتتحفظ هنا، والخروج أو تغيير الحساب مش بيسيب حاجة وراه.
    - الصفحة نفسها "النت الأول": أول ما يكون فيه نت بيجيب آخر نسخة، والنسخة المخزّنة للطوارئ بس.
    - VERSION بيتغيّر تلقائيًا مع كل نسخة جديدة من الموقع (pack3.js) → المتصفح يعرف إن فيه تحديث ويظهر زرار «حدّث». */
-const VERSION = "7e186e67ff";
+const VERSION = "a7087aa877";
 const CACHE = "botology-" + VERSION;
 const STATIC = "botology-static-v1"; /* أيقونات + صور (أساميها ثابتة بالمحتوى) — بتفضل بين النسخ */
 const SHELL = ["./", "./install/", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png"];
@@ -13,7 +13,9 @@ self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u =>
     fetch(u, { cache: "no-cache" }).then(r => { if (r.ok) return c.put(u, r) }).catch(() => {})
   ))));
-  /* أول تثبيت: يشتغل على طول. تحديث: يستنى لحد ما الطالب يدوس «حدّث» (عشان ما يقطعش عليه اللي بيعمله) */
+  /* بيشتغل على طول من غير رسالة «حدّث» (طلب الأدمن 13 ديسمبر): الصفحات بتتجاب من النت الأول، فاللي بيفتح المنصة بياخد آخر نسخة أصلاً،
+     والـ service worker الجديد مجرد مخزن للأوفلاين — مفيش داعي نسأل الطالب ولا نعيد تحميل الصفحة */
+  self.skipWaiting();
 });
 
 self.addEventListener("message", e => { if (e.data === "skip") self.skipWaiting() });
