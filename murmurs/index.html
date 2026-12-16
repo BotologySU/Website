@@ -58,6 +58,27 @@ table.f td{direction:ltr;text-align:left;font-family:'Lexend';padding:6px 9px;bo
 table.f tr:first-child th,table.f tr:first-child td{border-top:0}
 table.f b{color:var(--teal)}
 audio.na{display:none;width:100%;margin-top:10px}audio.na.show{display:block}
+/* resources + videos */
+.res{margin-top:14px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 8px 24px rgba(10,37,64,.08)}
+.res h3{margin:0 0 10px;font-size:17px;color:var(--navy)}
+.ri{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px dashed #d6ebe8;text-decoration:none;color:var(--ink)}
+.ri:first-of-type{border-top:0}
+.ri .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.ri .ic.yt{background:#ff0033}.ri .ic.tg{background:#229ed9}.ri .ic svg{width:22px;height:22px}
+.ri b{display:block;font-size:15px;color:var(--navy)}.ri small{color:var(--mut);font-size:12.5px}
+.ri .go2{margin-inline-start:auto;color:var(--teal);font-family:'Lexend';font-size:13px;white-space:nowrap}
+.rec{display:inline-block;background:var(--mint);color:#fff;border-radius:8px;padding:1px 8px;font-size:11.5px;font-weight:600;margin-inline-start:6px;vertical-align:middle}
+.vh{font-size:13px;font-weight:600;color:var(--teal);margin:12px 0 4px}
+.vid{border:1.5px solid var(--soft);border-radius:12px;margin-top:7px;overflow:hidden}
+.vr{display:flex;align-items:center;direction:ltr}.vr .yo{padding:6px 11px;border-left:1.5px solid var(--soft);align-self:stretch;display:flex;align-items:center}
+.vb{flex:1;display:flex;align-items:center;gap:9px;width:100%;background:#fff;border:0;padding:7px 9px;cursor:pointer;text-align:left;direction:ltr;font-family:'Lexend'}
+.vb:hover{background:#f3faf9}
+.vb .yi{width:30px;height:21px;border-radius:6px;background:#ff0033;display:flex;align-items:center;justify-content:center;flex:none}
+.vb .yi svg{width:12px;height:12px}
+.vb .vt{flex:1;font-size:12.5px;color:var(--navy);line-height:1.4}.vb .vc{display:block;font-size:11px;color:var(--mut)}
+.yo{color:var(--teal);font-size:14px;text-decoration:none}.yo:hover{background:var(--soft)}
+.vf{display:none;position:relative;padding-top:56.25%;background:#000}.vid.open .vf{display:block}
+.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 16px 30px;line-height:1.9;max-width:900px;margin:auto}
 footer a{color:var(--teal);text-decoration:none}
 </style>
@@ -79,29 +100,35 @@ footer a{color:var(--teal);text-decoration:none}
   <a class="go" href="../?try=med4">جرّب منصة الأسئلة <span class="b">مجانًا</span></a>
  </section>
  <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#13a89e" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg><div><b>استمع بسماعات الأذن.</b> أصوات القلب منخفضة التردد، فلا تظهر جيدًا من سماعة الهاتف أو الحاسوب المحمول. وشغّل <b class="en">Loop</b> ليتكرر التسجيل.</div></div>
+ <section class="res">
+  <h3>شروحات مقترحة</h3>
+  <a class="ri" href="https://youtube.com/playlist?list=PLE8NCiPpVogRy7yWV6iBqbjBcaeyq789b" target="_blank" rel="noopener"><span class="ic yt"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span><span><b>شرح د. أشرف ذكي <span class="rec">ينصح به</span></b><small>كارديو و شيست — بلايليست يوتيوب</small></span><span class="go2">YouTube ↗</span></a>
+  <a class="ri" href="https://t.me/SohagMedicineCreditbot?start=hCqC39Tn" target="_blank" rel="noopener"><span class="ic tg"><svg viewBox="0 0 24 24"><path d="M21.5 4.5 2.8 11.7c-.8.3-.8 1.4 0 1.7l4.6 1.6 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.6 3.4c.6.4 1.4.1 1.6-.6l3.2-15.4c.2-.9-.6-1.6-1.3-1.2zM9.8 14.6l-.4 3.6-1.3-4 9.4-6.3-7.7 6.7z" fill="#fff"/></svg></span><span><b>شرح د. محمد خلف</b><small class="en">Cardiac &amp; Chest Examination, Percussion</small></span><span class="go2">Telegram ↗</span></a>
+ </section>
  <div class="grid" id="grid"></div>
 </main>
 <footer>
  <a href="../">Botology SU</a> · Murmur Records<br>
  تسجيلات إضافية: <a href="https://commons.wikimedia.org/wiki/Category:Audios_of_heart_murmurs" target="_blank" rel="noopener">Wikimedia Commons</a> — Kudriavtsev V, Polyshchuk V, Roy D, BioMedical Engineering OnLine 2007 (CC BY 2.0)؛ EmilyHopeS و Emmadon3 (CC BY-SA 4.0).
- روابط الاستماع الخارجية: <a href="https://www.easyauscultation.com/heart-lung-sounds-reference-guide" target="_blank" rel="noopener">EasyAuscultation</a>.
+ روابط الاستماع الخارجية: <a href="https://www.easyauscultation.com/heart-lung-sounds-reference-guide" target="_blank" rel="noopener">EasyAuscultation</a>.<br>
+ فيديوهات الأنيميشن معروضة من يوتيوب وحقوقها لأصحاب قنواتها (PHRM203، AMBOSS، About Medicine، Medzcool، Osmosis، Thinklabs).
 </footer>
 <script>
 const EA="https://www.easyauscultation.com/heart-lung-sounds-details/";
 const M=[
- {k:"ar",n:"Aortic regurgitation",a:"ارتجاع الصمام الأورطي",ab:"AR",ea:"82/aortic-regurgitation-(decrescendo-diastolic-murmur)",x:[],
+ {k:"ar",v:[["HtDzHWNYKQM","Animated Aortic Regurgitation Murmur","PHRM203"],["waFHKp8uX6k","Aortic Regurgitation (AR) – Heart Auscultation","AMBOSS"]],n:"Aortic regurgitation",a:"ارتجاع الصمام الأورطي",ab:"AR",ea:"82/aortic-regurgitation-(decrescendo-diastolic-murmur)",x:[],
   f:[["Apex","<b>Hyperdynamic</b>, displaced down & out"],["S1 / S2","<b>Loud</b> aortic component of S2"],["Murmur","<b>High-pitched early diastolic</b> over the 2nd aortic area + <b>Austin Flint</b>"],["Thrill","Systolic, <b>in the neck only</b>"],["Added sound","S3"]]},
- {k:"as",n:"Aortic stenosis",a:"ضيق الصمام الأورطي",ab:"AS",ea:"81/aortic-stenosis-(diamond-shaped-systolic-murmur)",x:[["x/as2.mp3","BioMedical Engineering OnLine (Wikimedia Commons)"]],
+ {k:"as",v:[["MJg257pyt4I","Animated Aortic Stenosis Murmur","PHRM203"],["Efqi5DLiB2w","Aortic Stenosis (AS) – Heart Auscultation","AMBOSS"],["GGiQIoZMQ_k","Aortic Stenosis – Murmur Sound & Animation","About Medicine"]],n:"Aortic stenosis",a:"ضيق الصمام الأورطي",ab:"AS",ea:"81/aortic-stenosis-(diamond-shaped-systolic-murmur)",x:[["x/as2.mp3","BioMedical Engineering OnLine (Wikimedia Commons)"]],
   f:[["Apex","<b>Heavy sustained</b> (pressure overload)"],["S1 / S2","S1 normal / S2 <b>soft, muffled</b>"],["Murmur","<b>Harsh ejection systolic</b> over the aortic area → <b>neck</b>"],["Thrill","<b>Systolic</b> over the aortic area → neck"],["Added sound","S3"]]},
- {k:"mr",n:"Mitral regurgitation",a:"ارتجاع الصمام الميترالي",ab:"MR",ea:"43/mitral-regurgitation",x:[],
+ {k:"mr",v:[["vL0s_nEkC8Q","Animated Mitral Regurgitation Murmur","PHRM203"],["9bjWdJ-dfg0","Mitral Regurgitation (MR) – Heart Auscultation","AMBOSS"]],n:"Mitral regurgitation",a:"ارتجاع الصمام الميترالي",ab:"MR",ea:"43/mitral-regurgitation",x:[],
   f:[["Apex","<b>Hyperdynamic</b> (volume overload)"],["S1 / S2","S1 <b>faint / muffled</b>"],["Murmur","<b>Pansystolic</b> → <b>axilla</b>"],["Thrill","<b>Systolic</b> over the apex"],["Added sound","S3"]]},
- {k:"ms",n:"Mitral stenosis",a:"ضيق الصمام الميترالي",ab:"MS",ea:"99/mitral-stenosis-(diastolic-murmur)",x:[],
+ {k:"ms",v:[["OQ9xrxDg3uc","Animated Mitral Stenosis Murmur (opening snap)","PHRM203"],["GZect8nfMU0","Mitral Stenosis – Sound & Animation","About Medicine"]],n:"Mitral stenosis",a:"ضيق الصمام الميترالي",ab:"MS",ea:"99/mitral-stenosis-(diastolic-murmur)",x:[],
   f:[["Apex","<b>Slapping</b>, normal position"],["S1 / S2","S1 <b>accentuated</b> / P2 accentuated (if PH)"],["Murmur","<b>Rumbling mid-diastolic</b> + presystolic accentuation"],["Thrill","<b>Long diastolic</b> over the apex"],["Added sound","<b>Opening snap</b>"]]},
- {k:"mvp",n:"Mitral valve prolapse",a:"تدلّي الصمام الميترالي",ab:"MVP",ea:"44/mitral-valve-prolapse-(click-with-late-systolic-murmur)",x:[["x/mvp3.mp3","MVP with MR — EmilyHopeS (Wikimedia Commons)"],["x/mvp2.mp3","MVP with 3 clicks — BioMedical Engineering OnLine"]],
+ {k:"mvp",v:[["JzNz1pCtMsQ","Mitral Valve Prolapse – Sound & Animation","About Medicine"],["sH_KmHIHR70","Mitral Valve Prolapse – Heart Sounds","Medzcool"]],n:"Mitral valve prolapse",a:"تدلّي الصمام الميترالي",ab:"MVP",ea:"44/mitral-valve-prolapse-(click-with-late-systolic-murmur)",x:[["x/mvp3.mp3","MVP with MR — EmilyHopeS (Wikimedia Commons)"],["x/mvp2.mp3","MVP with 3 clicks — BioMedical Engineering OnLine"]],
   f:[["Apex","Normal"],["S1 / S2","Normal"],["Murmur","<b>Late systolic</b> murmur after the click (MR)"],["Thrill","—"],["Added sound","<b>Mid-systolic click</b>"]]},
- {k:"vsd",n:"Ventricular septal defect",a:"ثقب الحاجز البطيني",ab:"VSD",ea:"62/ventricular-septal-defect",x:[["x/vsd3.mp3","Thinklabs recording — Emmadon3 (Wikimedia Commons)"],["x/vsd2.mp3","BioMedical Engineering OnLine (Wikimedia Commons)"]],
+ {k:"vsd",v:[["cVR0pybjRxM","Ventricular Septal Defect (VSD) – Heart Auscultation","AMBOSS"],["e7ObXrdtXek","Ventricular Septal Defect – animated explainer","Osmosis"]],n:"Ventricular septal defect",a:"ثقب الحاجز البطيني",ab:"VSD",ea:"62/ventricular-septal-defect",x:[["x/vsd3.mp3","Thinklabs recording — Emmadon3 (Wikimedia Commons)"],["x/vsd2.mp3","BioMedical Engineering OnLine (Wikimedia Commons)"]],
   f:[["Apex","Hyperdynamic (if large shunt)"],["S1 / S2","—"],["Murmur","<b>Harsh pansystolic</b> at the left lower sternal border (bare area), all over the precordium"],["Thrill","<b>Systolic</b>, often present"],["Added sound","—"]]},
- {k:"pda",n:"Patent ductus arteriosus",a:"القناة الشريانية المفتوحة",ab:"PDA",ea:"60/patent-ductus-arteriosus",x:[],
+ {k:"pda",v:[["3Z0npv4wzmM","Patent Ductus Arteriosus – animated explainer","Osmosis"],["KBVNJtayzbA","Continuous (machinery) murmur – real PDA recording","Thinklabs"]],n:"Patent ductus arteriosus",a:"القناة الشريانية المفتوحة",ab:"PDA",ea:"60/patent-ductus-arteriosus",x:[],
   f:[["Apex","Hyperdynamic"],["S1 / S2","—"],["Murmur","<b>Continuous (machinery)</b> below the left clavicle"],["Thrill","Continuous"],["Added sound","—"]]}];
 const g=document.getElementById("grid"),I={play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="#fff"/></svg>'};
 let cur=null;const fm=x=>isFinite(x)?Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0"):"0:00";
@@ -124,6 +151,13 @@ M.forEach(m=>{const c=document.createElement("article");c.className="card";c.id=
  const mo=document.createElement("div");mo.className="more";mo.innerHTML='<div class="mh">مصادر أخرى لنفس المرمر</div>';c.appendChild(mo);
  m.x.forEach(([f,src])=>{const h=document.createElement("div");mo.appendChild(h);player(h,f,true);const s=document.createElement("div");s.className="src";s.textContent=src;h.appendChild(s)});
  const a=document.createElement("a");a.className="ext";a.href=EA+m.ea;a.target="_blank";a.rel="noopener";a.textContent="Listen on EasyAuscultation ↗";mo.appendChild(a);
+ if(m.v&&m.v.length){const vh=document.createElement("div");vh.className="vh";vh.textContent="فيديوهات أنيميشن (YouTube)";mo.appendChild(vh);
+  m.v.forEach(([id,tt,ch])=>{const d=document.createElement("div");d.className="vid";
+   d.innerHTML='<div class="vr"><button class="vb" type="button"><span class="yi">'+I.play+'</span><span class="vt"></span></button><a class="yo" target="_blank" rel="noopener" title="Open on YouTube">↗</a></div><div class="vf"></div>';
+   const vt=d.querySelector(".vt");vt.textContent=tt;const c2=document.createElement("span");c2.className="vc";c2.textContent=ch;vt.appendChild(c2);
+   const yo=d.querySelector(".yo");yo.href="https://www.youtube.com/watch?v="+id;
+   d.querySelector(".vb").onclick=()=>{const f=d.querySelector(".vf");if(d.classList.toggle("open")){if(cur)cur.pause();f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" title="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';f.firstChild.title=tt}else f.innerHTML=""};
+   mo.appendChild(d)})}
  const t=document.createElement("table");t.className="f";t.innerHTML=m.f.map(([k,v])=>'<tr><th class="en">'+k+'</th><td>'+v+'</td></tr>').join("");c.appendChild(t)});
 if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),300)}
 </script>
