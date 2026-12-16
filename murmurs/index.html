@@ -50,6 +50,15 @@ main{max-width:1180px;margin:-44px auto 0;padding:0 16px 40px;position:relative}
 .src{font-family:'Lexend';font-size:11px;color:var(--mut);direction:ltr;text-align:left;margin-top:3px}
 .more{margin-top:12px;border-top:1px dashed #d6ebe8;padding-top:10px}
 .mh{font-size:13px;font-weight:600;color:var(--teal);margin-bottom:2px}
+<<<<<<< Updated upstream
+=======
+.ext{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-size:13px;color:var(--teal);text-decoration:none;border:1.5px solid var(--soft);border-radius:10px;padding:5px 10px;font-family:'Lexend';direction:ltr}
+.ext:hover{background:var(--soft)}
+.yt{display:flex;gap:10px;align-items:center;margin-top:9px;cursor:pointer}.yth{width:112px;height:63px;border-radius:10px;background-size:cover;background-position:center;position:relative;flex:none}
+.ytp{position:absolute;inset:0;margin:auto;width:34px;height:24px;border-radius:7px;background:#e53935;display:flex;align-items:center;justify-content:center}.ytp svg{width:16px;height:16px}
+.ytt{direction:ltr;text-align:left;font-family:'Lexend';font-size:12.5px;line-height:1.4}.ytt b{display:block;color:var(--navy);font-weight:600}.ytt span{color:var(--mut);font-size:11px}
+.ytf{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:9px}
+>>>>>>> Stashed changes
 table.f{width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;font-size:13px;border:1px solid #d6ebe8;border-radius:12px;overflow:hidden}
 table.f th{width:90px;text-align:right;background:#eef8f6;color:var(--teal);font-weight:600;padding:6px 9px;vertical-align:top;border-top:1px solid #e3f0ee}
 table.f td{direction:ltr;text-align:left;font-family:'Lexend';padding:6px 9px;border-top:1px solid #e3f0ee;line-height:1.5}
@@ -128,6 +137,11 @@ footer a{color:var(--teal);text-decoration:none}
  فيديوهات الأنيميشن معروضة من يوتيوب وحقوقها لأصحاب قنواتها (PHRM203، AMBOSS، About Medicine، Medzcool، Osmosis، Thinklabs).
 </footer>
 <script>
+<<<<<<< Updated upstream
+=======
+const EA="https://www.easyauscultation.com/heart-lung-sounds-details/";
+const V={"ar": [["HtDzHWNYKQM", "Animated Aortic Regurgitation Murmur", "PHRM203"], ["2sTXbRBaHsc", "Aortic Regurgitation — real recording", "Thinklabs"]], "as": [["MJg257pyt4I", "Animated Aortic Stenosis Murmur", "PHRM203"], ["GGiQIoZMQ_k", "Aortic Stenosis — sound & animation", "About Medicine"], ["8V31MlDrg_0", "Aortic Stenosis — real recording", "Thinklabs"]], "mr": [["vL0s_nEkC8Q", "Animated Mitral Regurgitation Murmur", "PHRM203"], ["UN6VwKbaJYY", "Mitral Regurgitation — real recording", "Thinklabs"]], "ms": [["OQ9xrxDg3uc", "Animated Mitral Stenosis Murmur", "PHRM203"], ["YSg1UDQpr_8", "Mitral Stenosis — real recording", "Thinklabs"]], "mvp": [["JzNz1pCtMsQ", "Mitral Valve Prolapse — sound & animation", "About Medicine"], ["Q84DwBABbY0", "Mitral Valve Prolapse and Regurgitation, Animation", "Alila Medical Media"]], "vsd": [["cVR0pybjRxM", "VSD — Heart Auscultation (animated)", "AMBOSS"], ["joXtfE_iqU4", "Ventricular Septal Defect — real recording", "Thinklabs"]], "pda": [["Fm5xgS1xOOc", "Patent Ductus Arteriosus — real recording", "Thinklabs"], ["KBVNJtayzbA", "Continuous murmur with restrictive PDA", "Thinklabs"]]};
+>>>>>>> Stashed changes
 const M=[
  {k:"ar",v:[["HtDzHWNYKQM","Animated Aortic Regurgitation Murmur","PHRM203"],["waFHKp8uX6k","Aortic Regurgitation (AR) – Heart Auscultation","AMBOSS"]],n:"Aortic regurgitation",a:"ارتجاع الصمام الأورطي",ab:"AR",x:[],
   f:[["Apex","<b>Hyperdynamic</b>, displaced down & out"],["S1 / S2","<b>Loud</b> aortic component of S2"],["Murmur","<b>High-pitched early diastolic</b> over the 2nd aortic area + <b>Austin Flint</b>"],["Thrill","Systolic, <b>in the neck only</b>"],["Added sound","S3"]]},
@@ -201,6 +215,7 @@ function chest(k){const P=PS[k];if(!P)return"";const I=s=>s+"_"+k,U=s=>"url(#"+I
 M.forEach(m=>{const c=document.createElement("article");c.className="card";c.id=m.k;
  const P=PS[m.k];c.innerHTML='<div class="ch">'+(P?'<div class="pos">'+chest(m.k)+'</div>':'')+'<div class="hd"><div class="nm">'+m.n+'</div><div class="ar2">'+m.a+'</div>'+(P?'<dl class="loc en"><dt>'+P.h+'</dt><dd><i>Site</i>'+P.s+'</dd><dd><i>Radiates</i>'+P.r+'</dd><dd><i>Tip</i>'+P.t+'</dd></dl>':'')+'</div></div><div class="main"></div>';
  g.appendChild(c);player(c.querySelector(".main"),m.k+".mp3");
+<<<<<<< Updated upstream
  const t=document.createElement("table");t.className="f";t.innerHTML=m.f.map(([k,v])=>'<tr><th class="en">'+k+'</th><td>'+v+'</td></tr>').join("");c.appendChild(t);
  const mo=document.createElement("div");mo.className="more";mo.innerHTML='<div class="mh">مصادر أخرى لنفس المرمر</div>';c.appendChild(mo);
  m.x.forEach(([f,src])=>{const h=document.createElement("div");mo.appendChild(h);player(h,f,true);const s=document.createElement("div");s.className="src";s.textContent=src;h.appendChild(s)});
@@ -219,6 +234,14 @@ M.forEach(m=>{const c=document.createElement("article");c.className="card";c.id=
  if(!d)return;const a=R("bsu_acct")||{},k=/^[0-9a-z]{10,}$/.test(a.key||"")?a.key:"",n=k?String(a.name||"").trim().slice(0,40):"",id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
  const r={t:Date.now(),h:String(location.hash||"").slice(1,8)};if(k){r.k=k;r.n=n||"طالب"}
  fetch(U+"/su/act_mv_"+d+"/"+id+".json",{method:"PUT",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify(r)}).catch(()=>{})}catch(e){}})();
+=======
+ const mo=document.createElement("div");mo.className="more";mo.innerHTML='<div class="mh">مصادر أخرى لنفس المرمر (تسجيلات وفيديوهات)</div>';c.appendChild(mo);
+ m.x.forEach(([f,src])=>{const h=document.createElement("div");mo.appendChild(h);player(h,f,true);const s=document.createElement("div");s.className="src";s.textContent=src;h.appendChild(s)});
+ (V[m.k]||[]).forEach(([id,tt,ch])=>{const v=document.createElement("div");v.className="yt";v.innerHTML='<div class="yth" style="background-image:url(https://i.ytimg.com/vi/'+id+'/mqdefault.jpg)"><span class="ytp"><svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z" fill="#fff"/></svg></span></div><div class="ytt"><b>'+tt+'</b><span>'+ch+' · YouTube</span></div>';
+  v.querySelector(".yth").onclick=e=>{if(cur)cur.pause();const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.className="ytf";v.replaceWith(f)};mo.appendChild(v)});
+ const a=document.createElement("a");a.className="ext";a.href=EA+m.ea;a.target="_blank";a.rel="noopener";a.textContent="Listen on EasyAuscultation ↗";mo.appendChild(a);
+ const t=document.createElement("table");t.className="f";t.innerHTML=m.f.map(([k,v])=>'<tr><th class="en">'+k+'</th><td>'+v+'</td></tr>').join("");c.appendChild(t)});
+>>>>>>> Stashed changes
 if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),300)}
 </script>
 </body>
