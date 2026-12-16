@@ -15,7 +15,7 @@
 body{margin:0;font-family:'Readex Pro','Lexend',system-ui,sans-serif;color:var(--ink);background:#f4f8f8;-webkit-tap-highlight-color:transparent}
 .en{font-family:'Lexend','Readex Pro',sans-serif;direction:ltr;unicode-bidi:isolate}
 header{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 85% 0,#1c7f86 0,transparent 45%),linear-gradient(165deg,var(--navy),#0b4a5a 60%,var(--teal));padding:22px 20px 70px}
-.top{display:flex;align-items:center;justify-content:space-between;max-width:980px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto}
 .brand{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none}.brand img{width:40px;height:40px;border-radius:11px}.brand b{display:block;font-family:'Lexend';font-size:16px}.brand small{font-family:'Lexend';font-size:10px;letter-spacing:2px;opacity:.75}
 .pill{border:1.5px solid var(--glow);color:var(--glow);border-radius:20px;padding:4px 12px;font-family:'Lexend';font-size:11px;letter-spacing:2px}
 .hero{max-width:980px;margin:36px auto 0;text-align:center}
@@ -26,14 +26,14 @@ header{position:relative;overflow:hidden;color:#fff;background:radial-gradient(c
 .ekg path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.2s ease-in-out infinite}@keyframes draw{to{stroke-dashoffset:0}}
 .heart{width:64px;height:64px;margin:auto;display:block;animation:beat 1.1s infinite}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
-main{max-width:980px;margin:-44px auto 0;padding:0 16px 40px;position:relative}
+main{max-width:1180px;margin:-44px auto 0;padding:0 16px 40px;position:relative}
 .cta{border-radius:22px;color:#fff;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:radial-gradient(circle at 0 0,#1c7f86 0,transparent 55%),linear-gradient(150deg,#123a63,var(--teal));box-shadow:0 14px 34px rgba(10,37,64,.25)}
 .cta h2{margin:0 0 4px;font-size:clamp(19px,3.6vw,24px)}.cta p{margin:0;line-height:1.8;opacity:.92;font-size:14.5px;max-width:520px}
 .go{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--navy);font-weight:700;font-size:17px;border-radius:14px;padding:13px 24px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .15s;white-space:nowrap}
 .go:hover{transform:translateY(-2px)}.go .b{background:var(--mint);color:#fff;border-radius:9px;padding:2px 9px;font-size:13px}
 .tip{margin-top:14px;background:#fff;border-radius:16px;padding:13px 18px;box-shadow:0 8px 24px rgba(10,37,64,.08);display:flex;gap:12px;align-items:center;font-size:14.5px;line-height:1.8}
 .tip svg{flex:none;width:34px;height:34px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:16px}
+.grid{display:grid;gap:16px;margin-top:16px;align-items:start}
 .card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 22px rgba(10,37,64,.08);border:2px solid transparent;transition:border-color .2s;scroll-margin-top:16px}
 .card:target,.card.on{border-color:var(--mint)}
 .ch{display:flex;align-items:center;gap:12px}
@@ -77,12 +77,22 @@ audio.na{display:none;width:100%;margin-top:10px}audio.na.show{display:block}
 .yo{color:var(--teal);font-size:14px;text-decoration:none}.yo:hover{background:var(--soft)}
 .vf{display:none;position:relative;padding-top:56.25%;background:#000}.vid.open .vf{display:block}
 .vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.pos{margin-inline-start:auto;flex:none;width:76px;height:84px;background:#f6fbfa;border:1.5px solid var(--soft);border-radius:12px;padding:3px}
-.pos svg{width:100%;height:100%;display:block}
-.pl{display:flex;gap:6px;align-items:flex-start;margin:9px 0 2px;font-size:12.5px;color:var(--teal);line-height:1.6;background:#f2faf9;border-radius:10px;padding:6px 10px}
-.pl b{font-family:'Lexend';font-weight:600;direction:ltr;unicode-bidi:isolate}
-@keyframes pr{0%{r:5;opacity:.9}100%{r:11;opacity:0}}.pos .pu{animation:pr 1.6s ease-out infinite}
+/* header: 3D "where to listen" image + English location notes */
+.ch{display:grid;grid-template-columns:clamp(132px,40%,172px) 1fr;gap:12px;align-items:start}
+.pos{background:linear-gradient(160deg,#f3fbfa,#e6f4f2);border:1.5px solid var(--soft);border-radius:16px;padding:4px;box-shadow:inset 0 2px 6px rgba(10,37,64,.06)}
+.pos svg{width:100%;height:auto;display:block}
+.hd{min-width:0}
+.loc{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--ink);direction:ltr;text-align:left}
+.loc dt{font-weight:600;color:var(--teal);font-size:12.5px;margin-bottom:3px}
+.loc dd{margin:0 0 3px;color:#344054}.loc dd i{font-style:normal;display:inline-block;font-size:10px;font-weight:600;letter-spacing:.3px;color:#fff;background:var(--mint);border-radius:6px;padding:0 6px;margin-right:5px;text-transform:uppercase}
+@keyframes pr{0%{r:10;opacity:.9}100%{r:20;opacity:0}}.pos .pu{animation:pr 1.6s ease-out infinite}
 @media (prefers-reduced-motion:reduce){.pos .pu{animation:none}}
+/* responsive: 1 column on phones, 2 on tablets, 3 on wide screens */
+.grid{grid-template-columns:1fr}
+@media (min-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1200px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main,.top{max-width:1440px}main{padding:0 28px 48px}}
+@media (min-width:900px){.res{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.res h3{grid-column:1/-1}.ri:first-of-type,.ri{border-top:1px dashed #d6ebe8}.res h3+.ri,.res h3+.ri+.ri{border-top:0}}
+@media (max-width:420px){main{padding:0 10px 32px}.card{padding:13px}.ch{grid-template-columns:128px 1fr;gap:10px}.loc{font-size:11.5px}}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 16px 30px;line-height:1.9;max-width:900px;margin:auto}
 footer a{color:var(--teal);text-decoration:none}
 </style>
@@ -148,32 +158,50 @@ function player(host,file,small){const w=document.createElement("div");w.classNa
  au.onloadedmetadata=()=>{tm.textContent=fm(au.duration)};
  lp.onclick=()=>{au.loop=!au.loop;lp.classList.toggle("on",au.loop)};
  bar.onclick=e=>{const r=bar.getBoundingClientRect();au.currentTime=Math.max(0,(e.clientX-r.left)/r.width)*(au.duration||0)}}
-/* 📍 مكان السماعة لكل مرمر (طلب الأدمن 16 ديسمبر): رسم بسيط للصدر من الأمام — يمين المريض على يسار الصورة.
-   الأماكن حسب المراجع المعتمدة (Bates' Guide، Wikipedia «Heart murmur»): الأورطي 2nd right ICS، الـ apex في 5th left ICS على الـ MCL،
-   الـ LLSB في 4th left ICS، والـ AR على الـ left sternal border في 3rd ICS (2nd aortic area) زي جدول الكلية */
+/* 📍 Where to listen (admin request, 16 Dec): a 3D-style front view of the chest — patient's right is on the viewer's left.
+   Sites per standard references (Bates' Guide; Wikipedia «Heart murmur»): aortic area 2nd right ICS at the sternal border,
+   apex 5th left ICS at the midclavicular line, LLSB 4th left ICS, PDA below the left clavicle.
+   AR is marked at Erb's point (3rd left ICS, LSB = 2nd aortic area) to match the college table. Labels are English only. */
 const PS={
- ar:{x:56,y:36,a:[[58,57]],t:["Left sternal border, 3rd ICS"," (2nd aortic area) — المريض جالس مائل للأمام بعد الزفير"]},
- as:{x:44,y:28,a:[[39,5]],t:["Aortic area: 2nd right ICS"," — ينتشر إلى الرقبة (carotids)"]},
- mr:{x:68,y:57,a:[[91,45]],t:["Apex: 5th left ICS, MCL"," — ينتشر إلى الإبط (axilla)"]},
- ms:{x:68,y:57,t:["Apex: 5th left ICS, MCL"," — المريض على جنبه الأيسر، بالـ bell"]},
- mvp:{x:68,y:57,t:["Apex: 5th left ICS, MCL"," — click ثم late systolic murmur"]},
- vsd:{x:56,y:44,c:1,t:["Left lower sternal border, 4th ICS"," — يُسمع على كل الـ precordium"]},
- pda:{x:59,y:22,t:["Below the left clavicle"," (left upper sternal border) — قد ينتشر إلى الظهر"]}};
-function chest(k){const P=PS[k];if(!P)return"";let r="";
- [24,32,40,48,56,64].forEach(y=>{r+='<path d="M47 '+y+'Q32 '+(y+2)+' 13 '+(y+9)+'M53 '+y+'Q68 '+(y+2)+' 87 '+(y+9)+'"/>'});
- const ar=(P.a||[]).map(([x,y])=>'<path d="M'+P.x+' '+P.y+'L'+x+' '+y+'" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="3 2.5" fill="none" marker-end="url(#ah_'+k+')"/>').join("");
- return '<svg viewBox="0 0 100 110" role="img" aria-label="'+P.t[0]+'"><defs><marker id="ah_'+k+'" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e11d48"/></marker></defs>'+
-  '<path d="M40 0V10Q30 13 14 15Q4 18 3 30L5 110H95L97 30Q96 18 86 15Q70 13 60 10V0" fill="#fff" stroke="#b9d9d5" stroke-width="1.5"/>'+
-  '<g stroke="#e3efed" stroke-width="1.3" fill="none">'+r+'</g>'+
-  '<path d="M46 33Q43 47 50 57Q60 67 71 60Q77 51 66 39Q58 31 46 33Z" fill="#f87171" opacity=".2"/>'+
-  '<rect x="47" y="17" width="6" height="50" rx="3" fill="#e2f4f2" stroke="#b9d9d5"/>'+
-  '<path d="M50 17Q34 12 17 16M50 17Q66 12 83 16" stroke="#9cc9c4" stroke-width="2.2" fill="none" stroke-linecap="round"/>'+
-  (P.c?'<circle cx="'+P.x+'" cy="'+P.y+'" r="20" fill="#e11d48" fill-opacity=".07" stroke="#e11d48" stroke-width="1.2" stroke-dasharray="3 2.5"/>':'')+ar+
-  '<circle class="pu" cx="'+P.x+'" cy="'+P.y+'" r="5" fill="none" stroke="#13a89e" stroke-width="2"/><circle cx="'+P.x+'" cy="'+P.y+'" r="5" fill="#0b5563" stroke="#fff" stroke-width="1.6"/>'+
-  '<text x="7" y="104" font-size="9" font-family="Lexend,sans-serif" fill="#98a2b3">R</text><text x="87" y="104" font-size="9" font-family="Lexend,sans-serif" fill="#98a2b3">L</text></svg>'}
+ ar:{x:113,y:95,l:"3rd L ICS",lp:[128,99,"s"],a:[[115,127,"along LSB",115,146,"m"]],h:"Erb's point (2nd aortic area)",s:"3rd left ICS, left sternal border",r:"Down the left sternal border",t:"Sitting up, leaning forward, breath held in expiration · diaphragm"},
+ as:{x:87,y:78,l:"2nd R ICS",lp:[72,96,"m"],tl:1,a:[[88,16,"Carotids",97,16,"s"]],h:"Aortic area",s:"2nd right ICS, right sternal border",r:"Both carotids (neck)",t:"Diaphragm"},
+ mr:{x:136,y:131,l:"Apex",lp:[121,135,"e"],a:[[186,110,"Axilla",190,97,"e"]],h:"Mitral area (apex)",s:"5th left ICS, midclavicular line",r:"Left axilla",t:"Diaphragm · louder in the left lateral position"},
+ ms:{x:136,y:131,l:"Apex",lp:[121,135,"e"],h:"Mitral area (apex)",s:"5th left ICS, midclavicular line",r:"Localized (no radiation)",t:"Left lateral decubitus · bell, light pressure"},
+ mvp:{x:136,y:131,l:"Apex",lp:[121,135,"e"],h:"Mitral area (apex)",s:"5th left ICS, midclavicular line",r:"Left axilla (with MR)",t:"Mid-systolic click, then late systolic murmur · standing brings the click earlier"},
+ vsd:{x:113,y:111,l:"4th L ICS",lp:[128,115,"s"],c:1,h:"Left lower sternal border",s:"4th left ICS, left sternal border",r:"All over the precordium",t:"Harsh pansystolic · diaphragm"},
+ pda:{x:124,y:60,l:"Below L clavicle",lp:[118,82,"m"],h:"Left infraclavicular area",s:"Below the left clavicle (1st–2nd left ICS)",r:"May radiate to the back",t:"Continuous machinery murmur · diaphragm"}};
+function chest(k){const P=PS[k];if(!P)return"";const I=s=>s+"_"+k,U=s=>"url(#"+I(s)+")";
+ const ribs=[50,70,86,102,118,134],rr=y=>'<path d="M93 '+y+'C76 '+(y+2)+' 52 '+(y+8)+' 30 '+(y+30)+'M107 '+y+'C124 '+(y+2)+' 148 '+(y+8)+' 170 '+(y+30)+'"/>';
+ const lab=(x,y,t,anc)=>{const w=t.length*6+12,X=anc==="e"?x-w:anc==="m"?x-w/2:x;return '<g filter="'+U("sh")+'"><rect x="'+X+'" y="'+(y-10)+'" width="'+w+'" height="16" rx="8" fill="#0a2540" fill-opacity=".88"/><text x="'+(X+w/2)+'" y="'+(y+2)+'" text-anchor="middle" font-size="10.5" font-weight="600" font-family="Lexend,Arial,sans-serif" fill="#fff">'+t+'</text></g>'};
+ const ar=(P.a||[]).map(([x,y,t,tx,ty,ta])=>'<path d="M'+P.x+' '+P.y+'L'+x+' '+y+'" stroke="#e11d48" stroke-width="2.8" stroke-dasharray="5 3.5" stroke-linecap="round" fill="none" marker-end="'+U("ah")+'"/>'+lab(tx,ty,t,ta)).join(""),td=P.tl?-1:1;
+ return '<svg viewBox="0 0 200 220" role="img" aria-label="'+P.h+': '+P.s+'"><defs>'+
+  '<linearGradient id="'+I("sk")+'" x1="0" x2="1"><stop offset="0" stop-color="#d9a98c"/><stop offset=".22" stop-color="#f2cdb6"/><stop offset=".5" stop-color="#fbe2d2"/><stop offset=".78" stop-color="#f2cdb6"/><stop offset="1" stop-color="#d9a98c"/></linearGradient>'+
+  '<radialGradient id="'+I("hl")+'" cx=".5" cy=".35" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'+
+  '<linearGradient id="'+I("bn")+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d7cfc4"/></linearGradient>'+
+  '<radialGradient id="'+I("ht")+'" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".55" stop-color="#e0434b"/><stop offset="1" stop-color="#8f1d24"/></radialGradient>'+
+  '<radialGradient id="'+I("st")+'" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9d3df"/><stop offset="1" stop-color="#5b6b7d"/></radialGradient>'+
+  '<radialGradient id="'+I("dp")+'" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#5fd3c6"/><stop offset="1" stop-color="#0b5563"/></radialGradient>'+
+  '<filter id="'+I("sh")+'" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.4" flood-color="#0a2540" flood-opacity=".35"/></filter>'+
+  '<marker id="'+I("ah")+'" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e11d48"/></marker></defs>'+
+  '<path d="M80 0V30Q60 36 30 42Q12 46 10 66L14 220H186L190 66Q188 46 170 42Q140 36 120 30V0" fill="'+U("sk")+'" stroke="#c99478" stroke-width="1.2"/>'+
+  '<path d="M80 0V30Q60 36 30 42Q12 46 10 66L14 220H186L190 66Q188 46 170 42Q140 36 120 30V0" fill="'+U("hl")+'"/>'+
+  '<path d="M90 82Q104 74 120 80Q140 98 141 134Q120 148 92 142Q83 112 90 82Z" fill="'+U("ht")+'" opacity=".95" filter="'+U("sh")+'"/>'+
+  '<path d="M97 88Q108 82 118 86" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>'+
+  '<g stroke="#b98a70" stroke-opacity=".35" stroke-width="7" fill="none" stroke-linecap="round" transform="translate(0 1.5)">'+ribs.map(rr).join("")+'</g>'+
+  '<g stroke="'+U("bn")+'" stroke-opacity=".78" stroke-width="5.5" fill="none" stroke-linecap="round">'+ribs.map(rr).join("")+'</g>'+
+  '<rect x="93" y="44" width="14" height="104" rx="7" fill="'+U("bn")+'" stroke="#c2b6a8" filter="'+U("sh")+'"/><path d="M95 70H105" stroke="#c2b6a8"/>'+
+  '<path d="M96 44Q66 34 32 40M104 44Q134 34 168 40" stroke="#b98a70" stroke-opacity=".35" stroke-width="8" fill="none" stroke-linecap="round" transform="translate(0 2)"/>'+
+  '<path d="M96 44Q66 34 32 40M104 44Q134 34 168 40" stroke="'+U("bn")+'" stroke-width="6.5" fill="none" stroke-linecap="round"/>'+
+  (P.c?'<circle cx="'+P.x+'" cy="'+P.y+'" r="40" fill="#e11d48" fill-opacity=".08" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 3.5"/>'+lab(P.x,P.y+52,"Whole precordium","m"):'')+ar+
+  '<circle class="pu" cx="'+P.x+'" cy="'+P.y+'" r="11" fill="none" stroke="#13a89e" stroke-width="3"/>'+
+  '<g filter="'+U("sh")+'"><path d="M'+(P.x+6*td)+' '+(P.y-7)+'C'+(P.x+18*td)+' '+(P.y-26)+' '+(P.x+4*td)+' '+(P.y-40)+' '+(P.x+22*td)+' '+(P.y-56)+'" stroke="#334155" stroke-width="3.4" fill="none" stroke-linecap="round"/>'+
+  '<circle cx="'+P.x+'" cy="'+P.y+'" r="10" fill="'+U("st")+'" stroke="#334155" stroke-width="1.2"/><circle cx="'+P.x+'" cy="'+P.y+'" r="6.6" fill="'+U("dp")+'" stroke="#e2e8f0" stroke-width="1"/><ellipse cx="'+(P.x-2.4)+'" cy="'+(P.y-2.8)+'" rx="2.6" ry="1.6" fill="#fff" fill-opacity=".7"/></g>'+
+  lab(P.lp[0],P.lp[1],P.l,P.lp[2])+
+  '<text x="20" y="210" font-size="13" font-weight="700" font-family="Lexend,Arial,sans-serif" fill="#7a5a48" fill-opacity=".7">R</text><text x="172" y="210" font-size="13" font-weight="700" font-family="Lexend,Arial,sans-serif" fill="#7a5a48" fill-opacity=".7">L</text></svg>'}
 M.forEach(m=>{const c=document.createElement("article");c.className="card";c.id=m.k;
- const P=PS[m.k];c.innerHTML='<div class="ch"><div class="ab">'+m.ab+'</div><div><div class="nm">'+m.n+'</div><div class="ar2">'+m.a+'</div></div>'+(P?'<div class="pos" title="مكان السماعة">'+chest(m.k)+'</div>':'')+'</div>'+(P?'<div class="pl"><span>📍</span><span><b>'+P.t[0]+'</b>'+P.t[1]+'</span></div>':'')+'<div class="main"></div>';
+ const P=PS[m.k];c.innerHTML='<div class="ch">'+(P?'<div class="pos">'+chest(m.k)+'</div>':'')+'<div class="hd"><div class="nm">'+m.n+'</div><div class="ar2">'+m.a+'</div>'+(P?'<dl class="loc en"><dt>'+P.h+'</dt><dd><i>Site</i>'+P.s+'</dd><dd><i>Radiates</i>'+P.r+'</dd><dd><i>Tip</i>'+P.t+'</dd></dl>':'')+'</div></div><div class="main"></div>';
  g.appendChild(c);player(c.querySelector(".main"),m.k+".mp3");
+ const t=document.createElement("table");t.className="f";t.innerHTML=m.f.map(([k,v])=>'<tr><th class="en">'+k+'</th><td>'+v+'</td></tr>').join("");c.appendChild(t);
  const mo=document.createElement("div");mo.className="more";mo.innerHTML='<div class="mh">مصادر أخرى لنفس المرمر</div>';c.appendChild(mo);
  m.x.forEach(([f,src])=>{const h=document.createElement("div");mo.appendChild(h);player(h,f,true);const s=document.createElement("div");s.className="src";s.textContent=src;h.appendChild(s)});
  if(m.v&&m.v.length){const vh=document.createElement("div");vh.className="vh";vh.textContent="فيديوهات أنيميشن (YouTube)";mo.appendChild(vh);
@@ -183,7 +211,7 @@ M.forEach(m=>{const c=document.createElement("article");c.className="card";c.id=
    const yo=d.querySelector(".yo");yo.href="https://www.youtube.com/watch?v="+id;
    d.querySelector(".vb").onclick=()=>{const f=d.querySelector(".vf");if(d.classList.toggle("open")){if(cur)cur.pause();f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1" title="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';f.firstChild.title=tt}else f.innerHTML=""};
    mo.appendChild(d)})}
- const t=document.createElement("table");t.className="f";t.innerHTML=m.f.map(([k,v])=>'<tr><th class="en">'+k+'</th><td>'+v+'</td></tr>').join("");c.appendChild(t)});
+ });
 /* 📊 عداد زيارات الصفحة لصفحة الأدمن (طلب الأدمن 16 ديسمبر): كل فتحة بتتسجل في su/act_mv_<جهاز>/<id>.
    البادئة act_ عشان قواعد Firebase الحالية: الزائر بيكتب بس، والقراية للأدمن بس. مرة واحدة لكل فتحة صفحة */
 (function(){try{const U="https://botology-su-default-rtdb.europe-west1.firebasedatabase.app",R=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
