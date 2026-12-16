@@ -43,6 +43,8 @@ main{max-width:980px;margin:-44px auto 0;padding:0 16px 40px;position:relative}
 .fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,var(--mint),var(--glow));border-radius:8px}
 .tm{font-family:'Lexend';font-size:12px;color:var(--mut);min-width:34px;text-align:right}
 .lp{border:1.5px solid var(--soft);background:#fff;border-radius:10px;padding:5px 8px;font-family:'Lexend';font-size:11px;color:var(--teal);cursor:pointer}
+.na{display:none;width:100%;margin-top:12px}.na.show{display:block}
+.mode{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.mode button{font-family:inherit;font-size:13.5px;border:1.5px solid var(--soft);background:#fff;color:var(--teal);border-radius:12px;padding:6px 12px;cursor:pointer}.mode button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .lp.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .facts{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .facts li{display:flex;gap:8px;font-size:13.5px;line-height:1.6}
@@ -71,12 +73,13 @@ footer a{color:var(--teal);text-decoration:none}
  <svg class="ekg" viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M0 24h150l10-14 10 26 12-34 10 22h140l10-14 10 26 12-34 10 22h196" stroke="#5fd3c6" stroke-width="2" fill="none"/></svg>
 </header>
 <main>
- <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#13a89e" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg><div>استمع بسماعات الأذن، وشغّل <b class="en">Loop</b> ليتكرر التسجيل حتى تحفظ الصوت.</div></div>
+ <div class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="#13a89e" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg><div>أصوات القلب منخفضة التردد، وسماعة الهاتف لا تُظهرها جيدًا. اختر طريقة الاستماع:
+ <div class="mode"><button data-m="s">🔊 سماعة الهاتف</button><button data-m="h">🎧 سماعات الأذن</button></div></div></div>
  <div class="grid" id="grid"></div>
  <section class="cta">
-  <div class="badges"><span>🫀 Cardiology</span><span>🫁 Chest</span><span>⏱ ساعتان مجانًا</span></div>
+  <div class="badges"><span>🫀 Cardiology</span><span>🫁 Chest</span></div>
   <h2>جرّب منصة الأسئلة</h2>
-  <p>آلاف أسئلة الباطنة 2 بالشرح، ومذكرات جاهزة لكل محاضرة. سجّل دخولك أو أنشئ حسابًا، وستُفتح لك <b>الباطنة 2 مجانًا لمدة ساعتين</b>.</p>
+  <p>آلاف أسئلة الباطنة 2 بالشرح، ومذكرات جاهزة لكل محاضرة. سجّل دخولك أو أنشئ حسابًا، وستُفتح لك <b>الباطنة 2 مجانًا</b>.</p>
   <a class="go" href="../?try=med4">جرّب منصة الأسئلة <span class="b">مجانًا</span></a>
   <small>التجربة المجانية مرة واحدة لكل حساب.</small>
  </section>
@@ -92,20 +95,26 @@ const M=[
  {k:"vsd",n:"Ventricular septal defect",a:"ثقب الحاجز البطيني",ab:"VSD",t:"Pansystolic",s:"Left lower sternal border",c:"Harsh",p:"All over the precordium"},
  {k:"pda",n:"Patent ductus arteriosus",a:"القناة الشريانية المفتوحة",ab:"PDA",t:"Continuous (machinery)",s:"Below the left clavicle",c:"Machinery",p:"Left infraclavicular area"}];
 const g=document.getElementById("grid"),I={play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="#fff"/></svg>'};
-let cur=null;const fm=x=>isFinite(x)?Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0"):"0:00";
+let cur=null;const AU=[];let MODE=localStorage.getItem("mur_mode")||(matchMedia("(pointer:coarse)").matches?"s":"h");
+function setMode(x){MODE=x;localStorage.setItem("mur_mode",x);document.querySelectorAll(".mode button").forEach(b=>b.classList.toggle("on",b.dataset.m===x));AU.forEach(([a,s,k])=>{const t=a.currentTime;a.pause();s.src=k+(x==="s"?"_s":"")+".mp3";a.load()})}
+document.querySelectorAll(".mode button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));const fm=x=>isFinite(x)?Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0"):"0:00";
 M.forEach(m=>{const c=document.createElement("article");c.className="card";c.id=m.k;
  c.innerHTML='<div class="ch"><div class="ab">'+m.ab+'</div><div><div class="nm">'+m.n+'</div><div class="ar2">'+m.a+'</div></div></div>'+
  '<div class="player"><button class="pp" aria-label="Play">'+I.play+'</button><div class="bar"><div class="fill"></div></div><span class="tm">0:00</span><button class="lp" aria-label="Loop">Loop</button></div>'+
  '<ul class="facts"><li><b>التوقيت</b><span>'+m.t+'</span></li><li><b>المكان</b><span>'+m.s+'</span></li><li><b>الطبيعة</b><span>'+m.c+'</span></li><li><b>الانتشار</b><span>'+m.p+'</span></li></ul>';
  g.appendChild(c);
- const au=new Audio(m.k+".mp3");au.preload="metadata";const pp=c.querySelector(".pp"),fl=c.querySelector(".fill"),tm=c.querySelector(".tm"),lp=c.querySelector(".lp"),bar=c.querySelector(".bar");
+ const au=document.createElement("audio");au.preload="auto";au.setAttribute("playsinline","");au.setAttribute("webkit-playsinline","");au.controls=false;au.className="na";
+ const src=document.createElement("source");src.src=m.k+(MODE==="s"?"_s":"")+".mp3";AU.push([au,src,m.k]);src.type="audio/mpeg";au.appendChild(src);c.appendChild(au);
+ const fb=()=>{au.controls=true;au.classList.add("show");c.querySelector(".player").style.display="none"};const pp=c.querySelector(".pp"),fl=c.querySelector(".fill"),tm=c.querySelector(".tm"),lp=c.querySelector(".lp"),bar=c.querySelector(".bar");
  const set=p=>{pp.innerHTML=p?I.pause:I.play;c.classList.toggle("on",p)};
- pp.onclick=()=>{if(au.paused){if(cur&&cur!==au){cur.pause()}cur=au;au.play().catch(()=>{})}else au.pause()};
+ pp.onclick=()=>{if(au.paused){if(cur&&cur!==au){cur.pause()}cur=au;try{au.load&&au.readyState===0&&au.load()}catch(e){}const pr=au.play();if(pr&&pr.catch)pr.catch(()=>fb())}else au.pause()};
+ au.onerror=()=>fb();src.onerror=()=>fb();
  au.onplay=()=>set(true);au.onpause=()=>set(false);au.onended=()=>set(false);
  au.ontimeupdate=()=>{fl.style.width=(au.currentTime/(au.duration||1)*100)+"%";tm.textContent=fm(au.currentTime)};
  au.onloadedmetadata=()=>{tm.textContent=fm(au.duration)};
  lp.onclick=()=>{au.loop=!au.loop;lp.classList.toggle("on",au.loop)};
  bar.onclick=e=>{const r=bar.getBoundingClientRect();au.currentTime=Math.max(0,(e.clientX-r.left)/r.width)*(au.duration||0)}});
+document.querySelectorAll('.mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===MODE));
 if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),300)}
 </script>
 </body>
