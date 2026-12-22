@@ -142,7 +142,13 @@ const M=[
  {k:"vsd",v:[["cVR0pybjRxM","Ventricular Septal Defect (VSD) – Heart Auscultation","AMBOSS"],["e7ObXrdtXek","Ventricular Septal Defect – animated explainer","Osmosis"]],n:"Ventricular septal defect",a:"ثقب الحاجز البطيني",ab:"VSD",x:[["x/vsd3.mp3","Thinklabs recording — Emmadon3 (Wikimedia Commons)"],["x/vsd2.mp3","BioMedical Engineering OnLine (Wikimedia Commons)"]],
   f:[["Apex","Hyperdynamic (if large shunt)"],["S1 / S2","—"],["Murmur","<b>Harsh pansystolic</b> at the left lower sternal border (bare area), all over the precordium"],["Thrill","<b>Systolic</b>, often present"],["Added sound","—"]]},
  {k:"pda",v:[["3Z0npv4wzmM","Patent Ductus Arteriosus – animated explainer","Osmosis"],["KBVNJtayzbA","Continuous (machinery) murmur – real PDA recording","Thinklabs"]],n:"Patent ductus arteriosus",a:"القناة الشريانية المفتوحة",ab:"PDA",x:[],
-  f:[["Apex","Hyperdynamic"],["S1 / S2","—"],["Murmur","<b>Continuous (machinery)</b> below the left clavicle"],["Thrill","Continuous"],["Added sound","—"]]}];
+  f:[["Apex","Hyperdynamic"],["S1 / S2","—"],["Murmur","<b>Continuous (machinery)</b> below the left clavicle"],["Thrill","Continuous"],["Added sound","—"]]},
+ {k:"mc",n:"Metallic click",a:"تكة الصمام الصناعي الميكانيكي",x:[],
+  v:[["jXtgZOftoX4","Prosthetic Mitral Valve Closing Click – normal speed","Thinklabs"],["2nWThEwmH0k","Prosthetic Mitral Valve Closing Click – slow (50%)","Thinklabs"]],
+  f:[["Added sound","<b>Metallic click</b>"],["Cause","Prosthetic mechanical valve"],["Comment","The patient can hear the click too."],["Oral exam","Describe it as a <b>metallic click</b>, not a murmur."]]},
+ {k:"os",n:"Opening snap",a:"طَقّة فتح الصمام الميترالي الضيّق",x:[],
+  v:[["OQ9xrxDg3uc","Animated Mitral Stenosis Murmur (opening snap)","PHRM203"],["GZect8nfMU0","Mitral Stenosis – Sound & Animation","About Medicine"]],
+  f:[["Added sound","<b>Opening snap</b>"],["Timing","High-pitched sound <b>after S2</b>"],["Cause","Sudden opening of the stenosed but still mobile mitral valve by high left atrial pressure"],["Severity","The <b>shorter the S2–OS interval</b>, the more severe the stenosis."],["Calcification","Disappears when the valve is calcified"]]}];
 const g=document.getElementById("grid"),I={play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="#fff"/></svg>'};
 let cur=null;const fm=x=>isFinite(x)?Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0"):"0:00";
 function player(host,file,small){const w=document.createElement("div");w.className="player";
@@ -202,9 +208,9 @@ M.forEach(m=>{const c=document.createElement("article");c.className="card";c.id=
  const P=PS[m.k];c.innerHTML='<div class="ch">'+(P?'<div class="pos">'+chest(m.k)+'</div>':'')+'<div class="hd"><div class="nm">'+m.n+'</div><div class="ar2">'+m.a+'</div>'+(P?'<dl class="loc en"><dt>'+P.h+'</dt><dd><i>Site</i>'+P.s+'</dd><dd><i>Radiates</i>'+P.r+'</dd><dd><i>Tip</i>'+P.t+'</dd></dl>':'')+'</div></div><div class="main"></div>';
  g.appendChild(c);player(c.querySelector(".main"),m.k+".mp3");
  const t=document.createElement("table");t.className="f";t.innerHTML=m.f.map(([k,v])=>'<tr><th class="en">'+k+'</th><td>'+v+'</td></tr>').join("");c.appendChild(t);
- const mo=document.createElement("div");mo.className="more";mo.innerHTML='<div class="mh">مصادر أخرى لنفس المرمر</div>';c.appendChild(mo);
+ const mo=document.createElement("div");mo.className="more";mo.innerHTML='<div class="mh">مصادر أخرى لنفس الصوت</div>';c.appendChild(mo);
  m.x.forEach(([f,src])=>{const h=document.createElement("div");mo.appendChild(h);player(h,f,true);const s=document.createElement("div");s.className="src";s.textContent=src;h.appendChild(s)});
- if(m.v&&m.v.length){const vh=document.createElement("div");vh.className="vh";vh.textContent="فيديوهات أنيميشن (YouTube)";mo.appendChild(vh);
+ if(m.v&&m.v.length){const vh=document.createElement("div");vh.className="vh";vh.textContent="فيديوهات توضيحية (YouTube)";mo.appendChild(vh);
   m.v.forEach(([id,tt,ch])=>{const d=document.createElement("div");d.className="vid";
    d.innerHTML='<div class="vr"><button class="vb" type="button"><span class="yi">'+I.play+'</span><span class="vt"></span></button><a class="yo" target="_blank" rel="noopener" title="Open on YouTube">↗</a></div><div class="vf"></div>';
    const vt=d.querySelector(".vt");vt.textContent=tt;const c2=document.createElement("span");c2.className="vc";c2.textContent=ch;vt.appendChild(c2);
